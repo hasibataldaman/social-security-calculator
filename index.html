@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة الضمان الاجتماعي المطور | احسب معاشك الشهري المتوقع</title>
+<meta name="description" content="قدّر معاشك الشهري المتوقع من برنامج الضمان الاجتماعي المطور في السعودية، بناء على عدد أفراد أسرتك ودخلك.">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #f4f7f6; color: #1f2937; line-height: 1.8; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 24px 16px 48px; }
+  header { background: #1e6d55; color: #fff; border-radius: 14px; padding: 28px 24px; text-align: center; }
+  header h1 { margin: 0 0 8px; font-size: 1.6em; line-height: 1.5; }
+  header p { margin: 0; opacity: 0.95; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px; margin-top: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .card h2 { margin: 0 0 12px; font-size: 1.25em; color: #1e6d55; }
+  label { display: block; font-weight: 700; margin: 14px 0 6px; }
+  label small { display: block; font-weight: 400; color: #64748b; margin-top: 2px; }
+  input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1em; font-family: inherit; }
+  button { width: 100%; margin-top: 20px; padding: 12px; border: 0; border-radius: 8px; background: #1e6d55; color: #fff; font-size: 1.1em; font-weight: 700; font-family: inherit; cursor: pointer; }
+  button:hover { background: #175740; }
+  .result { display: none; margin-top: 20px; padding: 16px; border-radius: 10px; background: #f0fdf4; border: 1px solid #bbf7d0; }
+  .result .big { display: flex; justify-content: space-between; align-items: baseline; font-size: 1.15em; font-weight: 700; }
+  .result .big span:last-child { font-size: 1.5em; color: #1e6d55; }
+  .result .row { display: flex; justify-content: space-between; padding: 6px 0; border-top: 1px solid #dcfce7; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th, td { padding: 8px; border-bottom: 1px solid #e2e8f0; text-align: right; }
+  th { color: #1e6d55; }
+  .note { font-size: 0.9em; color: #64748b; }
+  .cta { text-align: center; }
+  .cta a { display: inline-block; margin-top: 8px; padding: 10px 22px; border-radius: 8px; background: #1e6d55; color: #fff; text-decoration: none; font-weight: 700; }
+  footer { text-align: center; color: #94a3b8; font-size: 0.85em; margin-top: 24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>حاسبة الضمان الاجتماعي المطور</h1>
+    <p>احسب معاشك الشهري المتوقع قبل التقديم، من عدد أفراد أسرتك ودخلك</p>
+  </header>
+
+  <div class="card">
+    <h2>احسب معاشك الآن</h2>
+    <form id="calc">
+      <label>عدد التابعين المستحقين
+        <small>أدخل 0 إذا كنت مستقلا بدون تابعين</small>
+        <input type="number" id="dependents" min="0" step="1" value="2">
+      </label>
+      <label>الدخل المكتسب الشهري (ريال)
+        <small>مثل الراتب ودخل العمل الحر والتجارة، يدخل نصفه فقط في الحساب</small>
+        <input type="number" id="earned" min="0" step="1" value="3000">
+      </label>
+      <label>الدخل غير المكتسب الشهري (ريال)
+        <small>مثل الإيجارات وعوائد الاستثمار، يدخل كاملا في الحساب</small>
+        <input type="number" id="unearned" min="0" step="1" value="0">
+      </label>
+      <button type="submit">احسب المعاش التقديري</button>
+    </form>
+    <div class="result" id="result">
+      <div class="big"><span>المعاش التقديري</span><span id="pension"></span></div>
+      <div class="row"><span>الحد الأدنى المحتسب للمعاش</span><span id="minimum"></span></div>
+      <div class="row"><span>الدخل المحتسب</span><span id="income"></span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>كيف يتم الحساب؟</h2>
+    <p>يبدأ الحساب من الحد الأدنى المستحق لأسرتك: 1,320 ريالا للعائل أو المستقل، ويضاف 660 ريالا عن كل تابع مستحق. ثم يحسب الدخل المحتسب بأخذ نصف الدخل المكتسب وإضافة الدخل غير المكتسب كاملا. وأخيرا يطرح الدخل المحتسب من الحد الأدنى، فيظهر المعاش التقديري.</p>
+    <p><strong>المعادلة:</strong> المعاش = الحد الأدنى المحتسب للمعاش − الدخل المحتسب</p>
+    <table>
+      <tr><th>عدد أفراد الأسرة</th><th>الحد الأدنى المحتسب</th></tr>
+      <tr><td>1</td><td>1,320 ريالا</td></tr>
+      <tr><td>2</td><td>1,980 ريالا</td></tr>
+      <tr><td>3</td><td>2,640 ريالا</td></tr>
+      <tr><td>4</td><td>3,300 ريال</td></tr>
+      <tr><td>5</td><td>3,960 ريالا</td></tr>
+      <tr><td>6</td><td>4,620 ريالا</td></tr>
+    </table>
+    <p><strong>مثال:</strong> عائل معه تابعان وراتب شهري 3,000 ريال: الحد الأدنى 2,640 ريالا، والدخل المحتسب 1,500 ريال، فيكون المعاش التقديري 1,140 ريالا.</p>
+    <p class="note">هذا تقدير أولي فقط، ولا يقرر الأهلية ولا مبلغ الصرف الرسمي. الوزارة وحدها تقرر الأهلية بعد مراجعة الشروط. ولا تدخل رقم الهوية أو الحساب البنكي أو كلمات المرور في أي حاسبة.</p>
+  </div>
+
+  <div class="card cta">
+    <h2>النسخة الكاملة على موقعنا</h2>
+    <p>للحساب التفاعلي الكامل والتفاصيل، تفضل بزيارة موقعنا:</p>
+    <a href="https://hasibataldaman.com/">حاسبة الضمان</a>
+  </div>
+
+  <footer>جميع الحقوق محفوظة © 2026</footer>
+
+</div>
+<script>
+(function () {
+  'use strict';
+  function num(id) {
+    var v = parseFloat(document.getElementById(id).value);
+    return (isNaN(v) || v < 0) ? 0 : v;
+  }
+  function fmt(v) { return v.toLocaleString('en-US') + ' ريالا'; }
+  document.getElementById('calc').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var dependents = Math.floor(num('dependents'));
+    var earned = num('earned');
+    var unearned = num('unearned');
+    var minimum = 1320 + dependents * 660;
+    var income = earned * 0.5 + unearned;
+    var pension = Math.max(0, minimum - income);
+    document.getElementById('pension').textContent = fmt(pension);
+    document.getElementById('minimum').textContent = fmt(minimum);
+    document.getElementById('income').textContent = fmt(income);
+    document.getElementById('result').style.display = 'block';
+  });
+})();
+</script>
+</body>
+</html>
